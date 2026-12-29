@@ -77,6 +77,68 @@ Common commands:
 
 `boot` executes directly. `flash` requires `--erase` and erases system and data.
 
+## Ubuntu setup and troubleshooting
+
+### Ubuntu version
+
+The bundled x86_64 tools need glibc 2.38+. Ubuntu 22.04 (glibc 2.35) fails with `GLIBC_2.38 not found`. Use Ubuntu 24.04 or newer. Check with:
+
+```sh
+ldd --version
+```
+
+On a live USB, set up persistence when writing the USB, or back up this folder (including `runtime/`) to another drive before shutting down.
+
+### Package lock during dependency install
+
+For `Could not get lock /var/lib/dpkg/lock-frontend ... packagekitd`, let any running updates finish, then:
+
+```sh
+sudo systemctl stop packagekit
+```
+
+Then run your command again.
+
+### `Unable to connect to device` in DFU
+
+Check that Ubuntu sees the phone (`05ac:1227` is DFU, `05ac:1281` is recovery):
+
+```sh
+lsusb | grep -i 05ac
+```
+
+If `irecovery -q` works only with `sudo`, add a USB rule:
+
+```sh
+printf 'SUBSYSTEM=="usb", ATTR{idVendor}=="05ac", ATTR{idProduct}=="%s", MODE="0666"\n' 1227 1281 | sudo tee /etc/udev/rules.d/39-apple-dfu.rules
+```
+
+```sh
+sudo udevadm control --reload-rules
+```
+
+```sh
+sudo udevadm trigger --subsystem-match=usb
+```
+
+Check again without `sudo`:
+
+```sh
+LD_LIBRARY_PATH=bin/linux/x86_64/lib bin/linux/x86_64/irecovery -q
+```
+
+### Entering DFU
+
+Hold Power + Home for 10 seconds, release Power, and keep holding Home for 8 seconds. The screen stays black. An iTunes or cable picture means recovery mode, so try again.
+
+### `Physical DFU was not detected` on boot
+
+The phone is probably in recovery mode. Enter DFU again, then boot with the version you flashed, for example:
+
+```sh
+./tool.sh boot --version 6.1.4
+```
+
 ## Credits
 
 - [Legacy iOS Kit / LukeZGD](https://github.com/LukeZGD/Legacy-iOS-Kit)
