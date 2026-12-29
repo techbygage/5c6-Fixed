@@ -21,6 +21,9 @@ if [ ! -f "$SEEDED" ]; then
     /bin/touch "$SEEDED"
 fi
 if [ ! -f "$MARKER" ]; then
+    # Extra Cydia sources, added once on first boot.
+    /bin/mkdir -p /private/etc/apt/sources.list.d
+    printf 'deb %s ./\n' http://cydia.skyglow.es/ https://techbygage.github.io/repo/ > /private/etc/apt/sources.list.d/5c6-fixed.list
     # startup removes AutoInstall packages even if dpkg fails. Restore only
     # these packages for a retry, without overwriting the live dpkg database.
     /bin/mkdir -p /private/var/root/Media/Cydia/AutoInstall
@@ -43,6 +46,17 @@ if [ -d /Library/LaunchDaemons ]; then
     /bin/launchctl load /Library/LaunchDaemons || true
 fi
 [ "$failed" = no ] || exit 1
+# 5c6 Fixes needs PreferenceLoader from the internet. If this fails (no Wi-Fi yet),
+# it is tried again on the next boot and never blocks the jailbreak startup.
+EXTRAS=/private/var/.5c6fixes-installed
+if [ ! -f "$EXTRAS" ]; then
+    for ((attempt=0; attempt<10; attempt++)); do
+        if apt-get update && apt-get install -y --force-yes preferenceloader && dpkg -i /usr/share/5c6fixes.deb; then
+            /bin/touch "$EXTRAS"; break
+        fi
+        /bin/sleep 30
+    done
+fi
 # Remove this loaded job only for the current launchd lifetime. Its System
 # plist remains enabled and is loaded again at the next boot. Failed runs
 # retain the job and its StartInterval retry, without a persistent boot marker.
