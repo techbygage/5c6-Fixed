@@ -1,6 +1,6 @@
 # iPhone 5c iOS 6 Tool
 
-A DEMO for running **iOS 6.1.3 / 6.1.4 on the iPhone 5c**. It takes an original iPhone 5 IPSW, applies the port patches, builds a restore image, and handles flashing and tethered boot.
+A tool for running **iOS 6.1.3 / 6.1.4 on the iPhone 5c**. It takes an original iPhone 5 IPSW, applies the port patches, builds a restore image, and handles flashing and tethered boot.
 
 Hacktivation and jailbreak (Cydia / Substrate) are enabled by default. You can turn them off when building the firmware.
 
@@ -9,7 +9,7 @@ Hacktivation and jailbreak (Cydia / Substrate) are enabled by default. You can t
 ## Supported devices and hardware
 
 - **iPhone5,3 / N48**: firmware generation is supported; **not tested on hardware yet**.
-- **iPhone5,4 / N49**: partially tested on hardware, as listed below.
+- **iPhone5,4 / N49**: completly tested on hardware, as listed below.
 
 | Feature | Status on N49 |
 | --- | --- |
