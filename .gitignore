@@ -11,3 +11,4 @@ bin/linux/arm64/idevicerestore
 /.irecovery
 /tests/
 /deps/macos/local/
+resources/jailbreak/extras/

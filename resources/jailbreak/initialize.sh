@@ -58,6 +58,15 @@ fi
 for job in com.apple.softwareupdateservicesd com.apple.mobile.softwareupdated; do
     [ ! -f "/System/Library/LaunchDaemons/$job.plist" ] || /bin/launchctl unload -w "/System/Library/LaunchDaemons/$job.plist" || true
 done
+# Fix packages built into the firmware, installed without apt.
+if [ ! -f /private/var/.5c6-extras ] && compgen -G '/usr/share/5c6-extra-*.deb' >/dev/null; then
+    if /usr/bin/dpkg -i /usr/share/5c6-extra-*.deb || /usr/bin/dpkg --configure -a; then
+        if [ "$(/usr/bin/dpkg-query -W -f='${Status}' preferenceloader)" = 'install ok installed' ]; then
+            /bin/touch /private/var/.5c6-extras
+            /usr/bin/killall SpringBoard || true
+        fi
+    fi
+fi
 # 5c6 Fixes needs PreferenceLoader, which is installed from Cydia. Once it is
 # there, the bundled package is installed on the next run.
 if [ ! -f /private/var/.5c6fixes-installed-v3 ] &&
