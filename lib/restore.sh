@@ -115,6 +115,10 @@ p5_restore_prepare() {
         p5_hfs_add "$bins" "$system" usr/share/5c6fixes.deb "$P5_ROOT/resources/jailbreak/5c6fixes.deb" 420
         [ ! -f "$P5_ROOT/resources/jailbreak/TrustStore.sqlite3" ] || p5_hfs_add "$bins" "$system" usr/share/5c6-TrustStore.sqlite3 "$P5_ROOT/resources/jailbreak/TrustStore.sqlite3" 420
         local extra
+        if ! compgen -G "$P5_ROOT/resources/jailbreak/extras/*.deb" >/dev/null; then
+            p5_log 'Download fix packages to preinstall'
+            python3 "$P5_ROOT/tools/fetch-extras.py" >&2 || { p5_fail 'Could not download the fix packages; firmware not built'; return 2; }
+        fi
         for extra in "$P5_ROOT"/resources/jailbreak/extras/*.deb; do
             [ ! -f "$extra" ] || p5_hfs_add "$bins" "$system" "usr/share/5c6-${extra##*/}" "$extra" 420
         done
