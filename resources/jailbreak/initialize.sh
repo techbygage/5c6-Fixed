@@ -58,23 +58,11 @@ fi
 for job in com.apple.softwareupdateservicesd com.apple.mobile.softwareupdated; do
     [ ! -f "/System/Library/LaunchDaemons/$job.plist" ] || /bin/launchctl unload -w "/System/Library/LaunchDaemons/$job.plist" || true
 done
-# Extra tweaks need the internet. Anything that fails (no Wi-Fi yet) is tried
-# again on the next boot and never blocks the jailbreak startup.
-EXTRAS=/private/var/.5c6fixes-installed-v2
-if [ ! -f "$EXTRAS" ]; then
-    for ((attempt=0; attempt<10; attempt++)); do
-        if apt-get update && apt-get install -y --force-yes preferenceloader && dpkg -i /usr/share/5c6fixes.deb; then
-            done_all=yes
-            # Weather & Stocks: look up its package ID in the SkyGlow list.
-            weather=$(/usr/bin/awk '$1=="Package:"{p=$2} $1=="Name:" && /Weather/{print p; exit}' /var/lib/apt/lists/cydia.skyglow.es*Packages) || weather=
-            [ -n "$weather" ] || done_all=no
-            for package in com.skyglow.tlsfix com.skyglow.mapsx com.skyglow.itunesstorex $weather; do
-                apt-get install -y --force-yes "$package" || done_all=no
-            done
-            if [ "$done_all" = yes ]; then /bin/touch "$EXTRAS"; break; fi
-        fi
-        /bin/sleep 30
-    done
+# 5c6 Fixes needs PreferenceLoader, which is installed from Cydia. Once it is
+# there, the bundled package is installed on the next run.
+if [ ! -f /private/var/.5c6fixes-installed-v3 ] &&
+   [ "$(/usr/bin/dpkg-query -W -f='${Status}' preferenceloader 2>/dev/null)" = 'install ok installed' ]; then
+    if /usr/bin/dpkg -i /usr/share/5c6fixes.deb; then /bin/touch /private/var/.5c6fixes-installed-v3; fi
 fi
 # Remove this loaded job only for the current launchd lifetime. Its System
 # plist remains enabled and is loaded again at the next boot. Failed runs

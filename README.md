@@ -155,25 +155,12 @@ https://techbygage.github.io/repo/
 
 ### 5c6 Fixes (experimental)
 
-An optional tweak for Stocks, Weather, Maps, FaceTime, App Store, Veteris and Music, ported from [Skeuse](https://github.com/KiwiOnGit/Skeuse) (GPL-2.0-or-later). **It builds for armv7s but has not been tested on a phone.** Newly built jailbroken firmware installs it on first boot once Wi-Fi is connected, along with SkyGlow's TLSFix, MapsX, iTunesStoreX and Weather & Stocks, and turns off the over-the-air update services (untested). Leave the Maps, Weather, Stocks and App Store switches off while the SkyGlow versions are installed. For newer root certificates, open https://tlsroot.litten.ca/beeg.mobileconfig in Safari and tap Install. It can also be added to an already flashed phone without reflashing.
+A Settings page with switches to restart the Home screen, turn off over-the-air updates and open the new certificate profile. It is not tested much.
 
-Install `preferenceloader` from Cydia first, then install `5c6fixes_0.1.deb`, either from a repo that hosts it or over SSH:
+1. In Cydia, install **PreferenceLoader**.
+2. Restart the phone (tethered boot). Newly built firmware then installs 5c6 Fixes.
 
-```sh
-dpkg -i /var/root/5c6fixes_0.1.deb
-```
-
-```sh
-killall SpringBoard
-```
-
-Every switch in **Settings → 5c6 Fixes** is off by default. Turn on one at a time and restart the phone (tethered boot). Do not combine the Weather and Stocks switches with another Weather or Stocks tweak.
-
-To remove it:
-
-```sh
-dpkg -r com.techbygage.5c6fixes
-```
+For app fixes, add `http://cydia.skyglow.es/` in Cydia and install TLSFix, Weather & Stocks, MapsX and iTunesStoreX. These are not installed automatically.
 
 ## Credits
 
