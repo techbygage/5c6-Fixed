@@ -162,6 +162,12 @@ A Settings page with switches to restart the Home screen, turn off over-the-air 
 
 For app fixes, add `http://cydia.skyglow.es/` in Cydia and install TLSFix, Weather & Stocks, MapsX and iTunesStoreX. These are not installed automatically.
 
+## Recommended after flashing
+
+Install the new root certificates: open <https://tlsroot.litten.ca/> in Safari and tap Install.
+
+Install the tweaks from Cydia: PreferenceLoader, TLSFix, Weather & Stocks, MapsX and iTunesStoreX (source `http://cydia.skyglow.es/`). Weather & Stocks also needs a server set in its settings.
+
 ## Credits
 
 - [Legacy iOS Kit / LukeZGD](https://github.com/LukeZGD/Legacy-iOS-Kit)

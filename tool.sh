@@ -168,6 +168,11 @@ resolve_work() {
         WORK="$ROOT/runtime/firmware/$VERSION"
     fi
 }
+recommend_extras() {
+    printf '\n* Recommended after first boot:\n'
+    printf '* Certificates: open https://tlsroot.litten.ca/ in Safari and tap Install.\n'
+    printf '* Tweaks: in Cydia, install PreferenceLoader, TLSFix, Weather & Stocks, MapsX and iTunesStoreX.\n'
+}
 prepare_firmware() {
     # Derived image paths stay scoped to this operation when menu choices change.
     local ROOTFS="$ROOTFS" RAMDISK="$RAMDISK" TEMPLATE="$TEMPLATE" IBEC="$IBEC" DONOR_INPUTS="$DONOR_INPUTS"
@@ -263,6 +268,7 @@ flash_device() {
     MODE='Awaiting manual DFU'
     printf '\nFlash complete. Keep the USB cable connected and manually enter physical DFU.\n'
     printf 'Then select Tethered boot in the menu, or run ./tool.sh boot.\n'
+    recommend_extras
 }
 tethered_boot() {
     validate || return $?
