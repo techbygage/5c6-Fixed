@@ -176,3 +176,18 @@ Install the tweaks from Cydia: PreferenceLoader, TLSFix, Weather & Stocks, MapsX
 - [xpwn](https://github.com/xerub/xpwn), [daibutsuCFW](https://github.com/LukeZGD/daibutsuCFW)
 - Everyone who helped with hardware testing and feedback
 - [Skeuse / KiwiOnGit](https://github.com/KiwiOnGit/Skeuse): source of the 5c6 Fixes modules
+
+## 5c6 Fixes 1.3
+
+Settings → 5c6 Fixes. Experimental: the newest options have not been tested on a phone.
+
+**Performance and Savings**
+- Hibernate + Battery saver: turns Wi-Fi off and pauses background services while locked
+- Battery saver, Disable search indexing, Disable Game Center, Disable crash reports, Disable diagnostics
+
+**Tools**
+- Respring, Safe Mode, Refresh app icons, Disable OTA updates, Get new certificates, Delete crash logs
+
+Also available from the Cydia source `https://techbygage.github.io/repo/`.
+
+Known issue: the screen may be very dim after a respring.
