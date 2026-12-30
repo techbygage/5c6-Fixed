@@ -155,7 +155,7 @@ https://techbygage.github.io/repo/
 
 ### 5c6 Fixes (experimental)
 
-An optional tweak for Stocks, Weather, Maps, FaceTime, App Store, Veteris and Music, ported from [Skeuse](https://github.com/KiwiOnGit/Skeuse) (GPL-2.0-or-later). **It builds for armv7s but has not been tested on a phone.** Newly built jailbroken firmware installs it on first boot once Wi-Fi is connected. It can also be added to an already flashed phone without reflashing.
+An optional tweak for Stocks, Weather, Maps, FaceTime, App Store, Veteris and Music, ported from [Skeuse](https://github.com/KiwiOnGit/Skeuse) (GPL-2.0-or-later). **It builds for armv7s but has not been tested on a phone.** Newly built jailbroken firmware installs it on first boot once Wi-Fi is connected, along with SkyGlow's TLSFix, MapsX, iTunesStoreX and Weather & Stocks, and turns off the over-the-air update services (untested). Leave the Maps, Weather, Stocks and App Store switches off while the SkyGlow versions are installed. For newer root certificates, open https://tlsroot.litten.ca/beeg.mobileconfig in Safari and tap Install. It can also be added to an already flashed phone without reflashing.
 
 Install `preferenceloader` from Cydia first, then install `5c6fixes_0.1.deb`, either from a repo that hosts it or over SSH:
 
