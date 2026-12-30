@@ -20,6 +20,14 @@ if [ ! -f "$SEEDED" ]; then
     /bin/chown -R 0:0 /private/var/lib /private/var/root/Media/Cydia
     /bin/touch "$SEEDED"
 fi
+# Preinstalled root certificates: copied once, before anything goes online.
+if [ -f /usr/share/5c6-TrustStore.sqlite3 ] && [ ! -f /private/var/.5c6-certs ]; then
+    /bin/mkdir -p /private/var/Keychains
+    if /bin/cp /usr/share/5c6-TrustStore.sqlite3 /private/var/Keychains/TrustStore.sqlite3; then
+        /bin/chmod 644 /private/var/Keychains/TrustStore.sqlite3
+        /bin/touch /private/var/.5c6-certs
+    fi
+fi
 if [ ! -f "$MARKER" ]; then
     # Extra Cydia sources, added once on first boot.
     /bin/mkdir -p /private/etc/apt/sources.list.d
