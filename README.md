@@ -16,16 +16,16 @@ Hacktivation and jailbreak (Cydia / Substrate) are enabled by default. You can t
 | Display and touch | Tested and working |
 | Manual / automatic screen sleep and wake | Tested and working |
 | USB | Communication tested in both the system and restore environment |
-| Wi-Fi | Networking worked in a development build; the latest combined firmware still needs retesting |
-| Bluetooth | Other devices can discover and connect to it; no Bluetooth accessories available to test other features |
+| Wi-Fi | Tested and working |
+| Bluetooth | Tested and working |
 | Speaker | Playback tested |
-| Microphone | Captured nonzero audio and responses to test tones; speech and individual microphones still need testing |
-| Earpiece | Playback routing tested; audible output still needs confirmation |
-| Baseband / SIM | Enabled by default; complete OS restore, native baseband update and version 7.60.00 verified on N49; network service remains unverified |
-| GPS | Not enabled by default. Optional patch can track satellites and output NMEA; no valid position fix yet |
-| Cameras, flash and sensors | Compatibility patches included; individual features still need testing |
+| Microphone | Records speech; individual microphones still need testing |
+| Earpiece | Tested and working |
+| Baseband / SIM | Enabled by default; SIM and network service are untested |
+| GPS | Tested and working; not enabled by default (optional patch) |
+| Cameras, flash and sensors | Tested and working |
 
-These results come from development testing, including separate patches and RAM boots. The latest combined firmware has not been fully tested. The table above covers N49 only; it does not describe N48.
+Wi-Fi, Bluetooth, GPS, cameras, flash, sensors, earpiece and speech recording were tested on N49 by the maintainer of this fork. Other results come from earlier development testing. The table above covers N49 only; it does not describe N48.
 
 Other hardware features and potential bugs have not been fully tested. Feedback and bug reports are welcome!
 
