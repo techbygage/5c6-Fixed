@@ -143,15 +143,7 @@ The phone is probably in recovery mode. Enter DFU again, then boot with the vers
 
 ### Cydia sources
 
-In Cydia, go to **Sources → Edit → Add** and enter:
-
-```
-http://cydia.skyglow.es/
-```
-
-```
-https://techbygage.github.io/repo/
-```
+Newly built, jailbroken firmware adds the SkyGlow and TechByGage sources on first boot, so there is nothing to add in Cydia.
 
 ### 5c6 Fixes (experimental)
 
@@ -160,13 +152,13 @@ A Settings page with switches to restart the Home screen, turn off over-the-air 
 1. In Cydia, install **PreferenceLoader**.
 2. Restart the phone (tethered boot). Newly built firmware then installs 5c6 Fixes.
 
-For app fixes, add `http://cydia.skyglow.es/` in Cydia and install TLSFix, Weather & Stocks, MapsX and iTunesStoreX. These are not installed automatically.
+For app fixes, open Cydia and install TLSFix, Weather & Stocks, MapsX and iTunesStoreX. These are not installed automatically.
 
 ## Recommended after flashing
 
 Install the new root certificates: open <https://tlsroot.litten.ca/> in Safari and tap Install.
 
-Install the tweaks from Cydia: PreferenceLoader, TLSFix, Weather & Stocks, MapsX and iTunesStoreX (source `http://cydia.skyglow.es/`). Weather & Stocks also needs a server set in its settings.
+Install the tweaks from Cydia: PreferenceLoader, TLSFix, Weather & Stocks, MapsX and iTunesStoreX. Weather & Stocks also needs a server set in its settings.
 
 ## Credits
 
@@ -188,6 +180,6 @@ Settings → 5c6 Fixes. Experimental: the newest options have not been tested on
 **Tools**
 - Respring, Safe Mode, Refresh app icons, Disable OTA updates, Get new certificates, Delete crash logs
 
-Also available from the Cydia source `https://techbygage.github.io/repo/`.
+It is also in the TechByGage source, which newly built firmware already includes.
 
 Known issue: the screen may be very dim after a respring.
