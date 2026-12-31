@@ -166,7 +166,6 @@ Install the tweaks from Cydia: PreferenceLoader, TLSFix, Weather & Stocks, MapsX
 - [a6meowing](https://github.com/LukeZGD/a6meowing), [gaster](https://github.com/LukeZGD/gaster), [iBoot32Patcher](https://github.com/LukeZGD/iBoot32Patcher)
 - [libimobiledevice](https://github.com/libimobiledevice), [libirecovery](https://github.com/libimobiledevice/libirecovery), [idevicerestore](https://github.com/libimobiledevice/idevicerestore)
 - [xpwn](https://github.com/xerub/xpwn), [daibutsuCFW](https://github.com/LukeZGD/daibutsuCFW)
-- Everyone who helped with hardware testing and feedback
 - [Skeuse / KiwiOnGit](https://github.com/KiwiOnGit/Skeuse): source of the 5c6 Fixes modules
 
 ## 5c6 Fixes 1.3
@@ -182,4 +181,4 @@ Settings → 5c6 Fixes. Experimental: the newest options have not been tested on
 
 It is also in the TechByGage source, which newly built firmware already includes.
 
-Known issue: the screen may be very dim after a respring.
+Known issue: the screen may be very dim after a respring, it can be fixed by going to settings and reapplying your desired brightness.
