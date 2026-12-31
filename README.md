@@ -168,7 +168,9 @@ Install the tweaks from Cydia: PreferenceLoader, TLSFix, Weather & Stocks, MapsX
 - [xpwn](https://github.com/xerub/xpwn), [daibutsuCFW](https://github.com/LukeZGD/daibutsuCFW)
 - [Skeuse / KiwiOnGit](https://github.com/KiwiOnGit/Skeuse): source of the 5c6 Fixes modules
 
-## 5c6 Fixes 1.3
+## 5c6 Fixes 1.4
+
+Supports iOS 6.0 to 6.1.6 only; only tried on an iPhone 5c with iOS 6.1.4. The battery saving switches should also work on other iOS 6 devices, but this is untested and the savings have not been measured. Hibernate needs an A6 device (iPhone 5, iPhone 5c or iPad 4).
 
 Settings → 5c6 Fixes. Experimental: the newest options have not been tested on a phone.
 
@@ -177,7 +179,7 @@ Settings → 5c6 Fixes. Experimental: the newest options have not been tested on
 - Battery saver, Disable search indexing, Disable Game Center, Disable crash reports, Disable diagnostics
 
 **Tools**
-- Respring, Safe Mode, Refresh app icons, Disable OTA updates, Get new certificates, Delete crash logs
+- Respring, Safe Mode, Refresh app icons, Disable OTA updates, Get new certificates, Delete crash logs, Disable SSH, Clear Safari cache, Restart sound
 
 It is also in the TechByGage source, which newly built firmware already includes.
 
